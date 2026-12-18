@@ -2,6 +2,13 @@
 
 Fullstack **Online Food Ordering System** (**Campus Eats**) containerized with multi-stage Docker builds, deployed on Kubernetes (`kind`) with MySQL PVC persistence, ConfigMaps, Secrets, Health Probes, and Ingress, and monitored end-to-end with **Spring Boot Actuator**, **Prometheus**, **kube-state-metrics**, and **Grafana** (dashboard + latency alerting).
 
+## Student & Submission Details
+
+- **Name:** Akhil Pratap Singh
+- **University Roll Number:** `202401100400021`
+- **Forked Repository:** https://github.com/AKHIL-VK/SSED-ESE-Set-B
+- **Upstream Pull Request:** https://github.com/atindeRR/SSED-ESE-Set-B/pull/33
+
 ---
 
 ## Live Endpoints & Registry Links
