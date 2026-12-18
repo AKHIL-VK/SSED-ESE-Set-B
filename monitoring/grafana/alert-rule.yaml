@@ -1,0 +1,71 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: food-ordering-latency-alerts
+    folder: Food Ordering
+    interval: 30s
+    rules:
+      - uid: food-ordering-p95-latency-high
+        title: High P95 HTTP Response Latency (> 1s for 2m)
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: prometheus-ds
+            model:
+              expr: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[2m])))
+              instant: true
+              range: false
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: A
+          - refId: B
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: prometheus-ds
+            model:
+              expr: sum(rate(http_server_requests_seconds_count[2m]))
+              instant: true
+              range: false
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: B
+          - refId: C
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: __expr__
+            model:
+              conditions:
+                - evaluator:
+                    params: []
+                    type: gt
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - C
+                  reducer:
+                    params: []
+                    type: last
+                  type: query
+              datasource:
+                type: __expr__
+                uid: __expr__
+              expression: ($A > 1) && ($B > 0.05)
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: C
+              type: math
+        noDataState: OK
+        execErrState: OK
+        for: 2m
+        annotations:
+          summary: "95th percentile HTTP response latency exceeded 1 second for 2 consecutive minutes"
+          description: "Observed P95 latency > 1s with active request traffic (> 0.05 req/s) to avoid false alerts during idle periods."
+        labels:
+          severity: warning
+          service: food-ordering-backend
